@@ -1,1 +1,660 @@
-<h1>Салем!Менинг сайтым ислеп тур!</h1>
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KamalStart 2026 — Рәсмий веб-сайт</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-nav: rgba(11, 17, 32, 0.85);
+      --bg-card: rgba(30, 41, 59, 0.75);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #38bdf8;
+      --accent2: #6366f1;
+      --input-bg: rgba(15, 23, 42, 0.8);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg-nav: rgba(255, 255, 255, 0.9);
+      --bg-card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #0284c7;
+      --accent2: #4f46e5;
+      --input-bg: #f8fafc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Жоқарғы меню (Header) */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn, .menu-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Бас бет (Hero) */
+    .hero {
+      padding: 130px 0 80px;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(56, 189, 248, 0.15), transparent 60%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Статистика */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 18px;
+    }
+
+    .stat-box h3 {
+      font-size: 26px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stat-box p {
+      font-size: 13px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Улыўма бөлимлер */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.14);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    /* Байланыс бөлими */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+
+    .social-item:hover {
+      border-color: var(--accent);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #22c55e;
+      display: none;
+    }
+
+    /* Төменги бөлим (Footer) */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .top-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Телефонлар ушын бейимлесиў (Responsive) */
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-nav);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        padding: 110px 0 55px;
+      }
+
+      .hero h1 {
+        font-size: 31px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .stats,
+      .grid-3,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 26px;
+      }
+
+      .footer-wrap {
+        justify-content: center;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навигация -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="logo">
+        <span>K</span> KamalStart 2026
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Бас бет</a></li>
+        <li><a href="#services" onclick="closeMenu()">Хызметлер</a></li>
+        <li><a href="#projects" onclick="closeMenu()">Жойбарлар</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Байланыс</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn" title="Режимди өзгертиў">☀️</button>
+        <button class="menu-btn" id="menuBtn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Бас бет -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="badge">🚀 Жаңа веб-сайт 2026</div>
+      <h1>Сәлем! Бул <span>KamalStart</span> рәсмий сайты</h1>
+      <p>
+        Компьютерде де, телефонда да сапалы ислейтуғын заманагөй веб-сайт.
+        Бул жерде мениң жойбарларым, идеяларым ҳәм байланыс мағлыўматларым жайласқан.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">Жойбарларды көриў</a>
+        <a href="#contact" class="btn btn-outline">Хабар жибериў</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <h3>2026</h3>
+          <p>Жаңа баслама</p>
+        </div>
+        <div class="stat-box">
+          <h3>100%</h3>
+          <p>Телефон &amp; Компьютер</p>
+        </div>
+        <div class="stat-box">
+          <h3>24/7</h3>
+          <p>Онлайн ислейди</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Хызметлер / Бағдарлар -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Нелер ислей аламан?</h2>
+        <p>Заманагөй технологиялар тийкарында исленетуғын тийкарғы бағдарлар</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">💻</div>
+          <h3>Веб-сайт жасаў</h3>
+          <p>HTML, CSS ҳәм JavaScript жәрдеминде тез, таза ҳәм қолайлы сайтлар ислеп шығыў.</p>
+          <span class="tag">HTML / CSS / JS</span>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">📱</div>
+          <h3>Мобиль бейимлесиў</h3>
+          <p>Ҳәр қандай сайт телефон экранында да, үлкен компьютер мониторында да бузылмай ашылады.</p>
+          <span class="tag">Responsive Дизайн</span>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">⚡</div>
+          <h3>Тегин хостинг</h3>
+          <p>GitHub Pages арқалы сайтларды интернетке тегин ҳәм қәўипсиз түрде жайластырыў.</p>
+          <span class="tag">GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Жойбарлар -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-title">
+        <h2>Мениң жойбарларым</h2>
+        <p>Ҳәзирги ўақытта ислеп турған ҳәм режедеги жумыслар</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">🌐</div>
+          <h3>Жеке веб-сайт</h3>
+          <p>Дәслепки рәсмий веб-сайтым — дүньяның қәлеген жеринен ашылады.</p>
+          <span class="tag">Ислеп тур</span>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">🎨</div>
+          <h3>Портфолио бети</h3>
+          <p>Өз жумысларым ҳәм сүўретлерди жайластырыў ушын заманагөй витрина.</p>
+          <span class="tag">Таярланыўда</span>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">🤖</div>
+          <h3>Жаңа идеялар</h3>
+          <p>Келеси басқышта Telegram ботлар ҳәм пайдалы веб-хызметлер қосылады.</p>
+          <span class="tag">2026 Режеси</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Байланыс -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Байланысыў</h2>
+        <p>Сораўыңыз ямаса усынысыңыз болса, төмендеги форма арқалы жазың</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Тармақлар</h3>
+          <p>Төмендеги силтемелер арқалы да тиккелей байланысыўыңызға болады:</p>
+          <div class="social-list">
+            <a href="https://t.me/" target="_blank" class="social-item">✈️ Telegram арқалы жазыў</a>
+            <a href="https://instagram.com/" target="_blank" class="social-item">📸 Instagram парақшам</a>
+            <a href="https://github.com/kamalstart2026" target="_blank" class="social-item">🐙 GitHub профилим</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Атыңыз</label>
+              <input type="text" id="name" placeholder="Мысалы: Азамат" required>
+            </div>
+            <div class="form-group">
+              <label for="msg">Хабарыңыз</label>
+              <textarea id="msg" rows="4" placeholder="Хабарыңызды усы жерге жазың..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Хабарды жибериў</button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Төменги бөлим -->
+  <footer>
+    <div class="container footer-wrap">
+      <p>© 2026 KamalStart 2026 — Барлық ҳуқықлар қорғалған.</p>
+      <a href="#home" class="top-link">Жоқарыға шығыў ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Телефон менюси
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    function closeMenu() {
+      navLinks.classList.remove('active');
+    }
+
+    // Түн / Күн режими
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      themeBtn.textContent = document.body.classList.contains('light') ? '🌙' : '☀️';
+    });
+
+    // Байланыс формасы
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      formStatus.textContent = 'Рахмет, ' + name + '! Хабарыңыз сәтли қабыл етилди.';
+      formStatus.style.display = 'block';
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
+
